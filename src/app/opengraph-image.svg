@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="land" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#283e35"/><stop offset="1" stop-color="#647368"/></linearGradient>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d9c09d"/><stop offset="1" stop-color="#faf8f3"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#faf8f3"/>
+  <path d="M0 440 220 245l145 115 180-210 180 230 140-130 335 230v150H0Z" fill="url(#sky)"/>
+  <path d="m0 480 220-205 155 145 180-190 200 240 130-120 315 160v120H0Z" fill="url(#land)"/>
+  <path d="M0 515q230-80 430 6t390-8 380 0v117H0Z" fill="#283e35"/>
+  <circle cx="1015" cy="155" r="52" fill="#dec4a1"/>
+  <text x="74" y="105" fill="#283e35" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">PATH EXPLORER PRESENTS</text>
+  <text x="70" y="208" fill="#171b18" font-family="Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-4">YourTripDost</text>
+  <text x="76" y="260" fill="#615d56" font-family="Arial,sans-serif" font-size="27">Thoughtfully planned journeys, built around you.</text>
+</svg>

@@ -15,7 +15,9 @@ const weekAgo = () => {
 
 export default async function DashboardPage() {
   const supabase = await createClient();
-  const [total, newThisWeek, pending, confirmed, recent] = supabase ? await Promise.all([
+  const authResult = supabase ? await supabase.auth.getUser() : null;
+  const user = authResult?.data.user;
+  const [total, newThisWeek, pending, confirmed, recent] = supabase && user ? await Promise.all([
     supabase.from("trip_inquiries").select("id", { count: "exact", head: true }),
     supabase.from("trip_inquiries").select("id", { count: "exact", head: true }).gte("created_at", weekAgo()),
     supabase.from("trip_inquiries").select("id", { count: "exact", head: true }).in("status", ["New", "In progress", "Follow-up"]),
@@ -25,12 +27,17 @@ export default async function DashboardPage() {
   const rows = recent?.data || [];
   const metrics = [["Total inquiries", total?.count ?? 0], ["New this week", newThisWeek?.count ?? 0], ["Pending follow-up", pending?.count ?? 0], ["Confirmed", confirmed?.count ?? 0]];
   const databaseError = [total, newThisWeek, pending, confirmed, recent].find((result) => result?.error)?.error;
-  const databaseUnavailable = !supabase || Boolean(databaseError);
+  const authError = authResult?.error;
+  const databaseUnavailable = !supabase || !user || Boolean(authError) || Boolean(databaseError);
   const databaseMessage = !supabase
     ? "Supabase URL or publishable key is missing from this deployment’s environment variables."
+    : authError
+      ? `Supabase could not verify this admin session: ${authError.message}`
+      : !user
+        ? "No Supabase admin session reached the dashboard server. Sign out and sign in again."
     : databaseError
-      ? `Supabase query failed${databaseError.code ? ` (${databaseError.code})` : ""}: ${databaseError.message}`
-      : "";
+      ? `Supabase query failed${databaseError.code ? ` (${databaseError.code})` : ""}: ${[databaseError.message, databaseError.details, databaseError.hint].filter(Boolean).join(" — ")}`
+        : "";
 
   return <div className="admin-shell"><AdminNav active="Dashboard" /><main className="admin-main"><header className="admin-topbar"><div><span className="eyebrow">Operations</span><h1>Dashboard</h1></div><div className="admin-user">Path Explorer team <form action={signOutAdmin}><button>Sign out</button></form></div></header>
     {databaseUnavailable && <div className="admin-preview-note">{databaseMessage}</div>}

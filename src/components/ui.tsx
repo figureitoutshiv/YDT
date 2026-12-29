@@ -7,9 +7,9 @@ export function Button({ children, href, kind = "forest", type = "button" }: { c
   return href ? <Link className={className} href={href}>{children}</Link> : <button className={className} type={type}>{children}</button>;
 }
 export function Eyebrow({ children }: { children: ReactNode }) { return <p className="eyebrow">{children}</p>; }
-export function PageHero({ eyebrow, title, description, image, video, children }: { eyebrow: string; title: string; description: string; image?: string; video?: string; children?: ReactNode }) {
-  return <section className="page-hero" style={image ? { backgroundImage: `linear-gradient(90deg,rgba(22,29,24,.67),rgba(22,29,24,.18)),linear-gradient(0deg,rgba(22,29,24,.35),transparent),url('${image}')` } : undefined}>
-    {video && <><video className="page-hero-video" autoPlay muted loop playsInline preload="metadata" poster={image} aria-hidden="true" tabIndex={-1}><source src={video} type="video/mp4" /></video><div className="page-hero-shade" /></>}
+export function PageHero({ eyebrow, title, description, video, children }: { eyebrow: string; title: string; description: string; video?: string; children?: ReactNode }) {
+  return <section className="page-hero">
+    {video && <><video className="page-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}><source src={video} type="video/mp4" /></video><div className="page-hero-shade" /></>}
     <div className="page-hero-copy"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p>{children}</div>
   </section>;
 }

@@ -284,8 +284,9 @@ body { font-size: 15px; line-height: 1.55; }
 .faq-search span { color: var(--forest); font-size: 23px; }
 .faq-search input { flex: 1; border: 0; background: transparent; outline: none; font: inherit; }
 .faq-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; }
-.faq-tabs button { padding: 10px 14px; border: 1px solid #ded8cd; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; white-space: nowrap; }
-.faq-tabs button.selected { border-color: var(--forest); background: var(--forest); color: white; }
+.faq-tabs button, .faq-tabs span { padding: 10px 14px; border: 1px solid #ded8cd; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; white-space: nowrap; }
+.faq-tabs button { cursor: pointer; }
+.faq-tabs .selected { border-color: var(--forest); background: var(--forest); color: white; }
 .faq-group { margin-top: 35px; }
 .faq-group h2 { margin: 0 0 8px; color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .faq-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 60px var(--page-gutter); background: #f1eee7; }

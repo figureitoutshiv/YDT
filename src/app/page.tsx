@@ -1,6 +1,5 @@
 import { LocationFilters } from "@/components/location-filters";
 import { Icon } from "@/components/icon";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,8 +8,8 @@ import { destinations, itineraries } from "@/lib/content";
 
 export default function Home() {
   return <main>
-    <section className="home-hero"><Image unoptimized className="hero-photo" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=85" alt="Himalayan mountains in warm evening light" fill priority sizes="100vw" /><div className="hero-shade" /><SiteHeader />
-      <div className="home-hero-copy"><p className="eyebrow">Journeys shaped around you</p><h1>Your Trip,<br />Your Way.</h1><p>Thoughtfully planned journeys, built around you.</p></div><div className="photo-location"><Icon name="map-pin" /> Key Monastery, Spiti Valley</div>
+    <section className="home-hero"><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=85" aria-hidden="true" tabIndex={-1}><source src="/videos/home-hero.mp4" type="video/mp4" /></video><div className="hero-shade" /><SiteHeader />
+      <div className="home-hero-copy"><p className="eyebrow">Journeys shaped around you</p><h1>Your Trip,<br />Your <span className="hero-outline-word">Way</span>.</h1><p>Thoughtfully planned journeys, built around you.</p></div><div className="photo-location"><Icon name="map-pin" /> Find your somewhere</div>
       <form className="trip-finder" action="/destinations">
         <label><span>Activity</span><select name="style" defaultValue=""><option value="">Any activity</option><option>Adventure</option><option>Leisure</option><option>Pilgrimage</option><option>Family</option><option>Honeymoon</option><option>Heritage</option></select></label>
         <LocationFilters stateLabel="Destination State" />

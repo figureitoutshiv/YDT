@@ -7,8 +7,11 @@ export function Button({ children, href, kind = "forest", type = "button" }: { c
   return href ? <Link className={className} href={href}>{children}</Link> : <button className={className} type={type}>{children}</button>;
 }
 export function Eyebrow({ children }: { children: ReactNode }) { return <p className="eyebrow">{children}</p>; }
-export function PageHero({ eyebrow, title, description, image, children }: { eyebrow: string; title: string; description: string; image?: string; children?: ReactNode }) {
-  return <section className="page-hero" style={image ? { backgroundImage: `linear-gradient(90deg,rgba(22,29,24,.67),rgba(22,29,24,.18)),linear-gradient(0deg,rgba(22,29,24,.35),transparent),url('${image}')` } : undefined}><div className="page-hero-copy"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p>{children}</div></section>;
+export function PageHero({ eyebrow, title, description, image, video, children }: { eyebrow: string; title: string; description: string; image?: string; video?: string; children?: ReactNode }) {
+  return <section className="page-hero" style={image ? { backgroundImage: `linear-gradient(90deg,rgba(22,29,24,.67),rgba(22,29,24,.18)),linear-gradient(0deg,rgba(22,29,24,.35),transparent),url('${image}')` } : undefined}>
+    {video && <><video className="page-hero-video" autoPlay muted loop playsInline preload="metadata" poster={image} aria-hidden="true" tabIndex={-1}><source src={video} type="video/mp4" /></video><div className="page-hero-shade" /></>}
+    <div className="page-hero-copy"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p>{children}</div>
+  </section>;
 }
 export function SectionTitle({ eyebrow, title, description, href, linkLabel }: { eyebrow?: string; title: string; description?: string; href?: string; linkLabel?: string }) {
   return <div className="section-title">{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}<div><h2>{title}</h2>{description && <p>{description}</p>}{href && <Link className="text-link" href={href}>{linkLabel || "View all"} <Icon name="arrow-up-right" /></Link>}</div></div>;

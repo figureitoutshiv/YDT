@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { resolveTripSource, tripSourceColumns } from "@/lib/trip-source";
 
 const tripInquirySchema = z.object({
   state: z.string().trim().min(1).max(100),
@@ -46,12 +47,18 @@ export async function submitTripInquiry(formData: FormData): Promise<{ error?: s
   });
   if (!parsed.success) return { error: "Some details need attention. Please review the form and try again." };
 
+  const sourceKind = value(formData, "sourceKind");
+  const sourceSlug = value(formData, "sourceSlug");
+  const source = resolveTripSource(sourceKind, sourceSlug);
+  if ((sourceKind || sourceSlug) && !source) return { error: "The selected trip is no longer available. Please reopen the inquiry form." };
+
   const supabase = await createClient();
   if (!supabase) return { error: "The inquiry form is not connected yet. Please try again later." };
 
   const inquiry = parsed.data;
   const { error } = await supabase.from("trip_inquiries").insert({
     state: inquiry.state, city: inquiry.city || null, destination: inquiry.destination || null,
+    ...tripSourceColumns(source),
     travel_style: inquiry.style || null, origin: inquiry.origin || null, travel_dates: inquiry.dates || null,
     dates_flexible: inquiry.flexible === "Yes", duration: inquiry.duration, travellers: inquiry.travellers,
     budget: inquiry.budget || null, accommodation: inquiry.accommodation || null, trip_type: inquiry.tripType || null,

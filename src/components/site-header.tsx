@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Icon } from "@/components/icon";
 
 import Link from "next/link";
@@ -23,7 +24,7 @@ export function SiteHeader({ overlay = true }: { overlay?: boolean }) {
   useEffect(() => { setOpen(false); }, [pathname]);
 
   return <header className="site-header" data-overlay={overlay} data-scrolled={scrolled}>
-    <Link className="brand" href="/" aria-label="YourTripDost home"><span className="brand-mark" aria-hidden="true"><Icon name="sun" /></span><span className="brand-copy"><b>YourTripDost</b><small>Empowered by Path Explorer</small></span></Link>
+    <Link className="brand" href="/" aria-label="YourTripDost home"><span className="brand-mark" aria-hidden="true"><Image src="/brand-logo.png" width={48} height={64} alt="" /></span><span className="brand-copy"><b>YourTripDost</b><small>Empowered by Path Explorer</small></span></Link>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
     <Link className="button button-ivory header-cta" href="/plan-your-trip">Plan Your Trip <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
     <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>

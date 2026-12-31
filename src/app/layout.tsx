@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yourtripdost.example"),
   title: { default: "YourTripDost | Thoughtfully planned journeys", template: "%s | YourTripDost" },
   description: "Tell us what kind of trip you have in mind. YourTripDost will help shape a journey around you.",
-  icons: { icon: "/brand-logo.png", shortcut: "/brand-logo.png", apple: "/brand-logo.png" },
+  icons: { icon: "/brand-home-icon.png", shortcut: "/brand-home-icon.png", apple: "/brand-home-icon.png" },
   openGraph: { title: "YourTripDost", description: "Thoughtfully planned journeys, built around you.", type: "website", images: ["/opengraph-image.svg"] },
 };
 

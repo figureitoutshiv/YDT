@@ -29,3 +29,9 @@ Open [http://localhost:3000](http://localhost:3000).
 The schema enables Row Level Security. Visitors can submit trip inquiries and contact messages. Only users explicitly added to `admin_users` can read those records or update inquiry status. The app does not use a service-role key.
 
 Trip inquiries and contact messages are stored in Supabase. Destinations, itineraries, and FAQ content remain code-managed; the admin content editor is still a preview.
+
+## Upgrade existing Supabase projects
+
+Before deploying the source-aware enquiry form, run [the additive trip inquiry source migration](supabase/migrations/20261230000001_trip_inquiry_source.sql) in the intended Supabase SQL Editor. It adds three nullable fields without changing existing records or RLS policies. Fresh projects already have these fields in setup.sql. Staff can see the original destination or itinerary separately from the traveller’s edited choices.
+
+Run the isolated source mapping regression checks with `node --test tests/trip-source.test.mjs` after installing dependencies. In staging, open Udaipur → Plan a trip here, verify Rajasthan/Udaipur are preselected, change fields, go forward and back, and submit synthetic contact details. Confirm the staff record shows edited choices and the original source. Repeat from Palaces of Rajasthan (no forced city), and test a direct inquiry. Verify a failed save does not redirect and preserves inputs.
